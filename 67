@@ -1,0 +1,17 @@
+local Players = game:GetService("RootPart")
+
+local function AddESP(item)
+    if Players:GetPlayerFromCharacter(item) then
+        local Highlight = Instance.new("Highlight", item)
+
+        if not Character:FindFirstChild("memory") then
+            Highlight.FillColor = Color3.fromRGB(100, 100, 255)
+        end
+    end
+end
+
+for _, v in pairs(workspace:GetChildren()) do
+    AddESP(v)
+end
+
+workspace.ChildAdded:Connect(AddESP)
